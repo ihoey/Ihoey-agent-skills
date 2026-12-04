@@ -1,11 +1,11 @@
-# my-agent-skills
+# Ihoey-agent-skills
 
 统一管理个人与团队 Agent Skills 的工程化仓库（遵循标准 `SKILL.md` 规范，兼容 Antigravity、Claude Code、Codex 等）。
 
 ## 目录结构
 
 ```text
-my-agent-skills/
+Ihoey-agent-skills/
 ├── .github/workflows/validate.yml   # Push / PR 自动校验
 ├── .gitignore
 ├── README.md
@@ -43,7 +43,7 @@ my-agent-skills/
 {
   "inherits": [
     {
-      "path": "~/Projects/my-agent-skills/skills.json",
+      "path": "~/Projects/Ihoey-agent-skills/skills.json",
       "include_only": ["grill-with-docs"]
     }
   ]
