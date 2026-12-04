@@ -1,0 +1,4 @@
+{
+  "$schema_note": "Record upstream source URL, ref/commit, synced_at, and local_modified flag for each vendored skill.",
+  "skills": {}
+}

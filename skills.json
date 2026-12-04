@@ -1,0 +1,11 @@
+{
+  "entries": [
+    {
+      "path": "./skills/custom",
+      "exclude": ["_template"]
+    },
+    {
+      "path": "./skills/vendor"
+    }
+  ]
+}
