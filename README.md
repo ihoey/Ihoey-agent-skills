@@ -21,23 +21,52 @@ Ihoey-agent-skills/
         └── SOURCES.json             # 记录上游仓库与版本来源
 ```
 
-## 快速接入（本机全局生效）
+## 他人安装与使用（Gemini 全局配置）
 
-先预览将要写入的配置（不会修改任何文件）：
+需要本机已安装 Git、Bash 和 Python 3。`setup.sh` 只配置 Gemini 的 `~/.gemini/config/skills.json`；其他 Agent 工具需要按各自的加载方式接入。
 
-```bash
-./scripts/setup.sh --dry-run
-```
+1. 克隆仓库并进入目录：
 
-确认无误后执行挂载（会自动备份原有 `~/.gemini/config/skills.json` 并增量合并）：
+   ```bash
+   git clone https://github.com/ihoey/Ihoey-agent-skills.git
+   cd Ihoey-agent-skills
+   ```
 
-```bash
-./scripts/setup.sh
-```
+2. 预览配置变更。此命令不会写入文件：
+
+   ```bash
+   ./scripts/setup.sh --dry-run
+   ```
+
+3. 执行安装：
+
+   ```bash
+   ./scripts/setup.sh
+   ```
+
+   脚本会将当前克隆目录中的 `skills/custom` 和 `skills/vendor` 增量登记到 `~/.gemini/config/skills.json`。如果原配置存在且需要新增条目，脚本会先生成带时间戳的备份。重复运行不会重复添加条目。
+
+4. 验证安装结果：
+
+   ```bash
+   ./scripts/setup.sh --dry-run
+   ```
+
+   输出应显示 `Entries to add: none (already configured)`。之后可在支持此配置的 Gemini 环境中使用仓库内的 Skill。
+
+5. 更新已安装的 Skill：
+
+   ```bash
+   git pull
+   ```
+
+   配置引用的是克隆目录中的文件，更新后无需再次运行安装脚本。请保留该目录；如果移动了它，在新位置重新运行 `./scripts/setup.sh`，并从配置中移除旧路径。
+
+`to-spec` 和 `to-tickets` 在发布规格或任务前，还需要为目标项目配置 issue tracker 及其标签；仅挂载 Skill 不会创建这些项目设置。
 
 ## 项目级按需继承
 
-在具体项目的 `.agents/skills.json` 中使用 `inherits` 继承并过滤：
+在具体项目的 `.agents/skills.json` 中使用 `inherits` 继承并过滤。将示例路径改为自己的克隆位置：
 
 ```json
 {
