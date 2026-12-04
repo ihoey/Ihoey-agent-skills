@@ -1,4 +1,26 @@
 {
   "$schema_note": "Record upstream source URL, ref/commit, synced_at, and local_modified flag for each vendored skill.",
-  "skills": {}
+  "skills": {
+    "grill-with-docs": {
+      "source_url": "https://github.com/mattpocock/skills/tree/58af1d77d729302e277e034758973e42561a63f8/skills/engineering/grill-with-docs",
+      "ref": "58af1d77d729302e277e034758973e42561a63f8",
+      "synced_at": "2026-12-04",
+      "local_modified": false,
+      "license": "MIT (LICENSE.mattpocock)"
+    },
+    "domain-modeling": {
+      "source_url": "https://github.com/mattpocock/skills/tree/58af1d77d729302e277e034758973e42561a63f8/skills/engineering/domain-modeling",
+      "ref": "58af1d77d729302e277e034758973e42561a63f8",
+      "synced_at": "2026-12-04",
+      "local_modified": false,
+      "license": "MIT (LICENSE.mattpocock)"
+    },
+    "grilling": {
+      "source_url": "https://github.com/mattpocock/skills/tree/58af1d77d729302e277e034758973e42561a63f8/skills/productivity/grilling",
+      "ref": "58af1d77d729302e277e034758973e42561a63f8",
+      "synced_at": "2026-12-04",
+      "local_modified": false,
+      "license": "MIT (LICENSE.mattpocock)"
+    }
+  }
 }
